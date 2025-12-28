@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nechama Kramer | Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cedar-dark: #2D1B14;
+            --cedar-medium: #4A3228;
+            --cedar-light: #5E453A;
+            --honeysuckle: #F2C94C;
+            --cream: #F9F5F0;
+            --ivory: #FFFDFB;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Base-filter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cedar-dark);
+            background-image: var(--grain), linear-gradient(to right, #3d261c 1px, transparent 1px), linear-gradient(to bottom, #3d261c 1px, transparent 1px);
+            background-size: 150px 150px, 100px 100px, 100px 100px;
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Wood Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, transparent 50%, rgba(0,0,0,0.05) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .workshop-surface {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Header Section - The Master Plank */
+        header {
+            background: var(--cedar-medium);
+            padding: 60px;
+            border-radius: 4px;
+            box-shadow: 
+                0 20px 50px var(--shadow),
+                inset 0 0 100px rgba(0,0,0,0.2);
+            border: 1px solid #5a4035;
+            position: relative;
+            margin-bottom: 60px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(242, 201, 76, 0.1);
+            pointer-events: none;
+        }
+
+        .name-engraving {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            color: var(--honeysuckle);
+            text-shadow: 2px 2px 0px #2D1B14, -1px -1px 0px rgba(255,255,255,0.1);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .title-subtext {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .contact-item {
+            background: rgba(0,0,0,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--honeysuckle);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--honeysuckle);
+            color: var(--cedar-dark);
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        /* Carved Sections */
+        .section-plank {
+            background: var(--cedar-light);
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 8px 8px 0px var(--cedar-dark);
+            margin-bottom: 40px;
+            border-left: 8px solid var(--honeysuckle);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--honeysuckle);
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(242, 201, 76, 0.2);
+        }
+
+        /* Experience Cards */
+        .job-card {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .job-card:last-child { border: none; }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .job-role {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--ivory);
+        }
+
+        .job-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--honeysuckle);
+            background: rgba(0,0,0,0.2);
+            padding: 2px 8px;
+        }
+
+        .job-company {
+            display: block;
+            font-style: italic;
+            margin-bottom: 10px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .job-desc {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            padding-left: 15px;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Skills Chips */
+        .skill-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            margin: 0 8px 8px 0;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--honeysuckle);
+            transform: translateY(-2px);
+        }
+
+        /* Education Inset */
+        .education-inset {
+            background: rgba(0,0,0,0.15);
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px inset rgba(255,255,255,0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .name-engraving { font-size: 2.5rem; }
+            .contact-row { flex-direction: column; gap: 10px; }
+        }
+
+        /* Hebrew Specificity */
+        .rtl {
+            direction: rtl;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .joinery-detail {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--cedar-dark);
+            border-radius: 50%;
+            bottom: -10px;
+            right: -10px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="workshop-surface">
+        <header>
+            <div class="name-engraving">Nechama Kramer</div>
+            <div class="title-subtext">Special Education & Community Support Specialist</div>
+            <div class="contact-row">
+                <a href="mailto:nkramer1@mail.yu.edu" class="contact-item">nkramer1@mail.yu.edu</a>
+                <span class="contact-item">New York | Miami | Maryland</span>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <main>
+                <section class="section-plank">
+                    <h2 class="section-title">Professional Journey</h2>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Day Rehabilitation Caregiver</span>
+                            <span class="job-date">2022 — 2023</span>
+                        </div>
+                        <span class="job-company">Day Rehabilitation Program</span>
+                        <p class="job-desc">Providing comprehensive daily assistance and support for individuals with diverse disabilities, focusing on community integration and personal growth.</p>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Program Coordinator</span>
+                            <span class="job-date">2021 — 2022</span>
+                        </div>
+                        <span class="job-company">Prevocational Program</span>
+                        <p class="job-desc">Organized holistic care for women with ASD and mental health challenges. Managed job placements, medical coordination, and residential facilities.</p>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Direct Support Professional (DSP)</span>
+                            <span class="job-date">2018 — 2021</span>
+                        </div>
+                        <span class="job-company">Yedid Chesed, Monsey NY</span>
+                        <p class="job-desc">Delivered medical and hygienic care for children with special needs. Educated and supervised staff on Jewish customs and religious laws (Halacha).</p>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Family Support Assistant</span>
+                            <span class="job-date">2015 — 2018</span>
+                        </div>
+                        <span class="job-company">Rosh Hashanah, Miami (Autism Support)</span>
+                        <p class="job-desc">Collaborated with ABA and Occupational Therapists to implement behavioral adaptations and support for children with autism.</p>
+                    </div>
+                    <div class="joinery-detail"></div>
+                </section>
+
+                <section class="section-plank">
+                    <h2 class="section-title">Education & Teaching</h2>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Substitute Teacher & Aide</span>
+                            <span class="job-date">2017</span>
+                        </div>
+                        <span class="job-company">Boro Park School for Boys</span>
+                        <p class="job-desc">Provided 1-on-1 personalized support for students with learning difficulties.</p>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Head Educator</span>
+                            <span class="job-date">2015</span>
+                        </div>
+                        <span class="job-company">Gan Nechama, Maryland</span>
+                        <p class="job-desc">Developed and executed Jewish studies curricula for grades 2-6. Managed schedules and incentive programs.</p>
+                    </div>
+                    <div class="joinery-detail"></div>
+                </section>
+            </main>
+
+            <aside>
+                <section class="section-plank" style="border-left: 8px solid #A67C52;">
+                    <h2 class="section-title">Core Skills</h2>
+                    <div style="margin-top: 20px;">
+                        <span class="skill-tag">Direct Support (DSP)</span>
+                        <span class="skill-tag">Medication Management</span>
+                        <span class="skill-tag">ABA/OT Collaboration</span>
+                        <span class="skill-tag">Team Leadership</span>
+                        <span class="skill-tag">Special Needs Advocacy</span>
+                        <span class="skill-tag">Halacha Consulting</span>
+                        <span class="skill-tag">Logistics Management</span>
+                    </div>
+                    
+                    <h3 style="margin: 30px 0 15px; font-family: 'DM Serif Display', serif; color: var(--honeysuckle);">Languages</h3>
+                    <div class="education-inset">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>English</span><span style="color: var(--honeysuckle)">Native</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Hebrew</span><span style="color: var(--honeysuckle)">Conversational</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Yiddish</span><span style="color: var(--honeysuckle)">Basic</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 30px 0 15px; font-family: 'DM Serif Display', serif; color: var(--honeysuckle);">Technical</h3>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; opacity: 0.8;">
+                        Word, Excel, PowerPoint, SPSS, Photoshop
+                    </div>
+                    <div class="joinery-detail"></div>
+                </section>
+
+                <section class="section-plank" style="border-left: 8px solid #8B5E3C;">
+                    <h2 class="section-title">Academic Background</h2>
+                    <div class="education-inset">
+                        <p style="font-weight: 600; color: var(--ivory);">Bachelor of Arts in Education</p>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Yeshiva University</p>
+                        <p style="font-size: 0.8rem; font-style: italic;">Stern College for Women, NY</p>
+                    </div>
+                    <div class="joinery-detail"></div>
+                </section>
+
+                <section class="section-plank" style="border-left: 8px solid #5D4037;">
+                    <h2 class="section-title">Extra Experience</h2>
+                    <div class="job-card">
+                        <div class="job-header">
+                            <span class="job-role">Logistics & Support</span>
+                            <span class="job-date">2017 — 2025</span>
+                        </div>
+                        <span class="job-company">Sababa Music Festival</span>
+                        <p class="job-desc" style="font-size: 0.85rem;">Managing ticketing, entry logistics, and VIP hospitality.</p>
+                    </div>
+                    <div class="joinery-detail"></div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // Subtle Mouse parallax for wood grain effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.005;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.005;
+            document.querySelector('.workshop-surface').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Hover effect for section planks
+        const planks = document.querySelectorAll('.section-plank');
+        planks.forEach(plank => {
+            plank.addEventListener('mouseenter', () => {
+                plank.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                plank.style.transform = 'scale(1.02) translateY(-5px)';
+                plank.style.boxShadow = '15px 15px 0px var(--cedar-dark)';
+            });
+            plank.addEventListener('mouseleave', () => {
+                plank.style.transform = 'scale(1) translateY(0)';
+                plank.style.boxShadow = '8px 8px 0px var(--cedar-dark)';
+            });
+        });
+    </script>
+</body>
+</html>
